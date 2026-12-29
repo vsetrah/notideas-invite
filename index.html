@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#191c20">
+<title>Приглашение в Notideas</title>
+<meta property="og:title" content="Приглашение в Notideas">
+<meta property="og:description" content="Фото, заметки и связи между ними в общей библиотеке">
+<link rel="icon" href="icon.png">
+<style>
+*{box-sizing:border-box;margin:0}
+html{background:#121417;color-scheme:dark}
+body{min-height:100dvh;font:17px/1.45 -apple-system,"SF Pro Text","Segoe UI Variable Text","Segoe UI",sans-serif;color:#c3c8cf;background:linear-gradient(150deg,#262a31 0,#15171b 50%,#101215 100%) fixed;display:grid;grid-template-columns:minmax(0,460px) auto;justify-content:center;align-items:center;gap:96px;padding:40px 24px}
+[hidden]{display:none!important}
+.logo{width:210px;display:block;margin:0 0 44px -4px}
+h1{font-size:40px;line-height:1.08;letter-spacing:-.8px;font-weight:600;color:#fff;margin-bottom:14px;overflow-wrap:anywhere}
+b{color:#fff;font-weight:600}
+form{margin-top:30px}
+label{display:block;font-size:15px;margin:0 0 7px 4px}
+.field{position:relative;margin-bottom:16px}
+input{width:100%;height:54px;border-radius:16px;border:1px solid #626b76;background:#24282e;color:#fff;font:inherit;padding:0 18px}
+#password{padding-right:112px}
+.show{position:absolute;right:6px;bottom:6px;height:42px;padding:0 12px;background:none;border:0;border-radius:12px;color:#dfe3e8;font:inherit;font-size:15px;cursor:pointer}
+.main{display:flex;width:100%;min-height:54px;align-items:center;justify-content:center;border-radius:27px;border:0;background:#e9ebee;color:#15171b;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;padding:8px 20px;margin-top:22px}
+.main:hover{background:#fff}.main:active{opacity:.75}.main:disabled{opacity:.55;cursor:default}
+.second{background:#343a42;color:#fff;margin-top:10px}.second:hover{background:#404751}
+:focus-visible{outline:3px solid #aeb8c4;outline-offset:3px}
+.err{color:#ffb4ab;margin-top:14px}
+.small{font-size:15px;color:#a9b0b9;margin-top:18px}
+.link{background:none;border:0;padding:8px 0;color:#dfe3e8;font:inherit;font-size:15px;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+ol{padding:0;list-style:none;counter-reset:n;margin-top:26px}
+li{counter-increment:n;position:relative;padding-left:44px;margin-bottom:16px}
+li:before{content:counter(n);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;background:#e9ebee;color:#15171b;font-weight:700;font-size:15px;display:grid;place-items:center}
+.phone{width:290px;border-radius:44px;border:7px solid #3a4048;display:block}
+@media(max-width:860px){body{grid-template-columns:minmax(0,460px);align-items:start;padding-top:max(32px,env(safe-area-inset-top))}.phone{display:none}h1{font-size:34px}.logo{width:180px;margin-bottom:34px}}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png" alt="Notideas">
+
+  <section id="wait"><p role="status">Проверяю приглашение…</p></section>
+
+  <section id="join" hidden>
+    <h1 tabindex="-1">Вас пригласили в общую библиотеку</h1>
+    <p><span id="owner"></span>Там фото, заметки и связи между ними. Укажите почту и придумайте пароль, с ними вы войдёте в приложение.</p>
+    <form novalidate>
+      <div class="field"><label for="email">Почта</label><input id="email" name="email" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
+      <div class="field"><label for="password">Пароль, не короче 8 знаков</label><input id="password" name="password" type="password" autocomplete="new-password" required><button class="show" type="button" aria-controls="password" aria-pressed="false">Показать</button></div>
+      <p class="err" role="alert" hidden></p>
+      <button class="main" type="submit">Получить доступ</button>
+    </form>
+    <p class="small">Уже получили доступ? <button class="link" type="button" data-files>Скачать приложение</button></p>
+  </section>
+
+  <section id="files" hidden>
+    <h1 tabindex="-1">Поставьте приложение</h1>
+    <p id="joined" hidden>Доступ открыт. Ваша почта для входа: <b></b></p>
+    <ol>
+      <li>Откройте эту страницу <b>на компьютере</b>: приложение ставится на iPhone через кабель.</li>
+      <li>Скачайте оба файла.</li>
+      <li>Сделайте всё по инструкции, в ней шесть шагов.</li>
+      <li>Войдите в приложение со своей почтой и паролем.</li>
+    </ol>
+    <a class="main" href="Notideas.ipa" download>Скачать приложение</a>
+    <a class="main second" href="Notideas-instrukciya.pdf" target="_blank" rel="noopener">Открыть инструкцию</a>
+    <p class="small"><button class="link" type="button" id="copy">Скопировать ссылку для компьютера</button></p>
+  </section>
+
+  <section id="closed" hidden>
+    <h1 tabindex="-1">Ссылка больше не работает</h1>
+    <p>Она действует 7 дней и на 10 человек. Попросите того, кто вас пригласил, прислать новую.</p>
+    <p class="small">Доступ у вас уже есть? <button class="link" type="button" data-files>Скачать приложение</button></p>
+  </section>
+
+  <section id="offline" hidden>
+    <h1 tabindex="-1">Нет связи с сервером</h1>
+    <p>Проверьте интернет и попробуйте ещё раз.</p>
+    <button class="main" type="button" id="again">Попробовать ещё раз</button>
+  </section>
+</main>
+<img class="phone" src="space.jpg" alt="" width="290">
+
+<script>
+const SERVER = "https://dmrtqjkmewspenaufwjm.supabase.co/functions/v1/join", KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImRtcnRxamttZXdzcGVuYXVmd2ptIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1OTU0MDEsImV4cCI6MjExMzE3MTQwMX0.oq6gKhqtoJy77dmMZPQP2xYkZBQo5Kh6YxYvEIYbibM";
+const token = location.hash.slice(1);
+const $ = (s) => document.querySelector(s);
+const WHY = {
+  email: "Проверьте почту: в адресе есть ошибка.",
+  password: "Пароль короче 8 знаков.",
+  long: "Пароль слишком длинный. Возьмите покороче.",
+  weak: "Пароль слишком простой. Придумайте другой.",
+  taken: "С этой почтой уже есть вход. Введите пароль от него или другую почту.",
+  busy: "Слишком много попыток. Подождите минуту.",
+  net: "Нет связи с сервером. Проверьте интернет.",
+};
+
+function show(id, focus = true) {
+  for (const s of document.querySelectorAll("main section")) s.hidden = s.id !== id;
+  if (focus) $(`#${id} h1`)?.focus({ preventScroll: true });
+  scrollTo(0, 0);
+}
+
+async function ask(body) {
+  try {
+    const r = await fetch(SERVER, { method: "POST", headers: { "content-type": "application/json", apikey: KEY, authorization: `Bearer ${KEY}` }, body: JSON.stringify({ token, ...body }), signal: AbortSignal.timeout(20000) });
+    return await r.json();
+  } catch {
+    return { error: "net" };
+  }
+}
+
+async function look() {
+  show("wait");
+  const r = token ? await ask({}) : { error: "closed" };
+  if (r.error === "closed") return show("closed");
+  if (r.error || r.owner === undefined) return show("offline");
+  if (r.owner) $("#owner").textContent = `Её владелец: ${r.owner}. `;
+  show("join", false);
+}
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const button = $("form .main"), err = $(".err");
+  if (button.disabled) return;
+  err.hidden = true;
+  const email = $("#email").value, password = $("#password").value;
+  let r;
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) r = { error: "email" };
+  else if (password.length < 8) r = { error: "password" };
+  else {
+    button.disabled = true;
+    button.textContent = "Открываю доступ…";
+    r = await ask({ email, password });
+    button.disabled = false;
+    button.textContent = "Получить доступ";
+  }
+  if (r.joined) {
+    $("#joined b").textContent = r.email;
+    $("#joined").hidden = false;
+    return show("files");
+  }
+  if (r.error === "closed") return show("closed");
+  err.textContent = WHY[r.error] ?? "Сервер ответил ошибкой. Попробуйте ещё раз.";
+  err.hidden = false;
+  $(r.error === "email" ? "#email" : "#password").focus();
+});
+
+$(".show").addEventListener("click", (e) => {
+  const on = $("#password").type === "password";
+  $("#password").type = on ? "text" : "password";
+  e.target.textContent = on ? "Скрыть" : "Показать";
+  e.target.setAttribute("aria-pressed", on);
+});
+for (const b of document.querySelectorAll("[data-files]")) b.addEventListener("click", () => show("files"));
+$("#again").addEventListener("click", look);
+$("#copy").addEventListener("click", async (e) => {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    e.target.textContent = "Скопировано";
+  } catch {
+    prompt("Скопируйте ссылку:", location.href);
+  }
+});
+addEventListener("hashchange", () => location.reload());
+look();
+</script>
+</body>
+</html>
